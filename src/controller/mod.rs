@@ -1,4 +1,5 @@
 use rocket::fairing::AdHoc;
+
 pub mod notification;
 
 pub fn route_stage() -> AdHoc {
@@ -7,7 +8,8 @@ pub fn route_stage() -> AdHoc {
             .mount("/", routes![
                 notification::subscribe,
                 notification::unsubscribe,
-                notification::receive
+                notification::receive,
+                notification::list
             ])
     });
 }
